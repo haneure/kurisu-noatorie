@@ -1,0 +1,121 @@
+---
+  title: "My first open source contribution - catalystctl/catalyst"
+  summary: My small contribution in the open source project, catalystctl/catalyst.
+  image: ''
+  author: 'Christian Halim'
+  publishedAt: '2026-12-03'
+---
+
+## About Catalyst
+
+Catalyst is an open source game server control panel. It provides a complete
+platform built for enterprise game server hosts, game communities, and billing
+panel integrations. Manage servers across multiple nodes with container
+isolation, live console access, automated backups, and fine-grained permissions.
+
+> 🎯 Perfect for: Enterprise hosts, game communities, Minecraft/Rust/ARK/Hytale
+> servers, billing panel automation
+
+## Why Catalyst?
+
+I was looking for a solution to host my own minecraft server in my own SFF
+Optiplex 7070 to play with my friends. Along the way, I've tried using
+[pterodactly](https://pterodactyl.io/) with its Wings (the daemon that runs game
+instnces with CPU, RAM, and disk limits). Pterodactly is more mature, sure, but
+I'm just hosting to play with my friends. So, if I were about to use
+Pterodactly, I can probably host it with no drama, less hassle. But then I
+thought, where is the fun in that?
+
+## The Catalyst
+
+I came accross this [youtube video](https://www.youtube.com/watch?v=bizHhQTT_7g)
+in my recommendation. I want my minecraft to look like that too. Or so i though,
+Luckily, the video description shows what maps and mods that is being used in
+the video.
+
+> - 🔄 Minecraft version: 1.20.1
+> - 🗺️ Map: [Tideworn] - Abandoned Flooded City / Author: Milkshake\_\_\_
+> - 🧩 Mods: Yes Steve Model, Particular, Grassier Grass
+> - 🎭 Model character: Violet Evergarden
+> - 🎨 Texture pack: vanilla
+> - 👓 Shader: IterationT 3.2.0
+
+<ImageWithLabel
+  src='/images/posts/first-open-source-contribution/violet-evergarden.jpg'
+  width='800'
+  height='400'
+  alt='you need a few minutes of peace... (minecraft & music)'
+  label='you need a few minutes of peace... (minecraft & music)'
+  href='https://www.youtube.com/watch?v=bizHhQTT_7g'
+/>
+
+## My mine
+
+After setting up my own self-hosted catalyst game panel, I can finally reproduce
+somewhat similar environment as in the video. This is only using
+{/*prettier-ignore */}<Link href='https://modrinth.com/mod/yes-steve-model' className='text-sky-400'>Yes
+Steve Model</Link> and
+{/* prettier-ignore*/}<Link href='<https://modrinth.com/shader/complementary-reimagined>' className='text-sky-400'>Complementary
+Shaders - Reimagined</Link> and it's already looking good.
+
+<ImageWithLabel
+  src='/images/posts/first-open-source-contribution/minecraft-zani.jpg'
+  width='800'
+  height='400'
+  alt='Minecraft 1.21.1 NeoForge with Yes Steve Model'
+  label='Minecraft 1.21.1 NeoForge with Yes Steve Model'
+/>
+
+## The small bug
+
+When I'm installing multiple mods to my minecraft server, the installation keeps
+getting errors. Mostly because of dependency hell, this makes me needing to
+**reinstall** or **rebuild** the server numeroues times. That leads me into
+encountering this bug. Just a small one, when I do reinstall without checking
+"Pull latest image" option (because i thought we already pull the image once,
+why pull again?), the frontend are sending empty body to the backend. The
+backend backend expects an object body. Thus making the request fails.
+
+<div className='grid grid-cols-1 gap-4 sm:grid-cols-2'>
+<ImageWithLabel
+  src='/images/posts/first-open-source-contribution/reinstall.jpeg'
+  width='400'
+  height='800'
+  alt='Local Reproduce'
+  label='Local Reproduce'
+/>
+
+<ImageWithLabel
+  src='/images/posts/first-open-source-contribution/local-repro.jpeg'
+  width='400'
+  height='800'
+  alt='Local Reproduce'
+  label='Local Reproduce'
+/>
+</div>
+
+## Contribution
+
+As my first time contributing in an open source project, this small bug seems
+perfect. Its small enough that won't make the application unusable, less
+frequently used feature, and doesn't affect too much scope (I only need to fix
+the frontend side)
+
+After reproducing it in my local fork, finally I'm confident enough to make the
+PR and go for it. It's on
+
+{/*prettier-ignore */}<Link
+  href='https://github.com/catalystctl/catalyst/pull/412'
+  className='text-sky-400'>PR
+{/* prettier-ignore*/}#412</Link>. I also announced in the discord group about
+my PR.
+
+<ImageWithLabel
+  src='/images/posts/first-open-source-contribution/infoing-the-maintainer.jpg'
+  width='500'
+  height='500'
+  alt='Announcing in discord'
+  label='Announcing in discord'
+/>
+
+<GiscusMdx locale='en' slug='posts/first-open-source-contribution' />

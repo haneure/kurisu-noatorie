@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import React, { useRef } from 'react'
+import React, { useRef, useState } from 'react'
 import clsx from 'clsx'
 
 export default function ImageWithLabel({
@@ -24,11 +24,34 @@ export default function ImageWithLabel({
   className?: string
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const previewImageRef = useRef<HTMLImageElement>(null)
+  const [previewWidth, setPreviewWidth] = useState<number>()
+
+  const updatePreviewWidth = (image: HTMLImageElement) => {
+    if (!image.naturalWidth || !image.naturalHeight) return
+
+    const maxWidth = Math.min(window.innerWidth * 0.9, 1000)
+    const maxHeight = Math.max(window.innerHeight - 192, 1)
+    const scale = Math.min(
+      maxWidth / image.naturalWidth,
+      maxHeight / image.naturalHeight
+    )
+
+    setPreviewWidth(image.naturalWidth * scale)
+  }
+
+  const openPreview = () => {
+    if (previewImageRef.current?.naturalWidth) {
+      updatePreviewWidth(previewImageRef.current)
+    }
+
+    dialogRef.current?.showModal()
+  }
 
   return (
     <div className='my-8 text-center'>
       <button
-        onClick={() => dialogRef.current?.showModal()}
+        onClick={openPreview}
         type='button'
         className='cursor-zoom-in'
       >
@@ -68,9 +91,12 @@ export default function ImageWithLabel({
             dialogRef.current?.close()
           }
         }}
-        className='m-auto w-fit overflow-hidden border-0 bg-transparent p-0 backdrop:bg-black/70 backdrop:backdrop-blur-sm backdrop:transition-colors backdrop:duration-300 backdrop:ease-in-out'
+        className='open:animate-in open:fade-in open:zoom-in-95 m-auto w-fit overflow-hidden border-0 bg-transparent p-0 duration-200 ease-out backdrop:bg-black/70 backdrop:backdrop-blur-sm backdrop:transition-colors backdrop:duration-300 backdrop:ease-in-out'
       >
-        <div className='relative w-fit text-center'>
+        <div
+          className='relative text-center'
+          style={{ width: previewWidth ?? Number(width) }}
+        >
           <div className='flex items-start justify-end p-4'>
             <button
               type='button'
@@ -83,12 +109,14 @@ export default function ImageWithLabel({
           </div>
 
           <Image
+            ref={previewImageRef}
             src={src}
             alt={alt}
             width={width}
             height={height}
+            onLoad={event => updatePreviewWidth(event.currentTarget)}
             className={clsx(
-              'mx-auto h-auto max-h-[calc(100dvh-12rem)] w-auto max-w-[min(90vw,1000px)] rounded-lg object-contain',
+              'mx-auto block h-auto w-full max-w-full rounded-lg object-contain',
               {
                 'rounded-none': rounded === 'none',
                 'rounded-sm': rounded === 'sm',

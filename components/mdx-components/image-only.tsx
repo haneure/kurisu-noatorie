@@ -28,20 +28,23 @@ export default function ImageOnly({
   }
 
   const img = (
-    <Image
-      src={src}
-      alt={alt}
-      width={width}
-      height={height}
-      className={`inline-block align-middle ${roundedMap[rounded]} ${className}`}
-    />
+    <div className='my-4 flex justify-center'>
+      <Image
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        className={`inline-block align-middle ${roundedMap[rounded]} ${className}`}
+      />
+    </div>
   )
 
   return href ? (
-    <a href={href} target="_blank" rel="noopener noreferrer">
+    <a href={href} target='_blank' rel='noopener noreferrer'>
       {img}
     </a>
   ) : (
     img
   )
 }
+

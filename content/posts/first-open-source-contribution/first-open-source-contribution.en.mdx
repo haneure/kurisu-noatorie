@@ -1,7 +1,7 @@
 ---
   title: "My first open source contribution - catalystctl/catalyst"
   summary: My small contribution in the open source project, catalystctl/catalyst.
-  image: ''
+  image: '/images/posts/first-open-source-contribution/violet-evergarden.jpg'
   author: 'Christian Halim'
   publishedAt: '2026-12-03'
 ---
@@ -21,17 +21,35 @@ isolation, live console access, automated backups, and fine-grained permissions.
 I was looking for a solution to host my own minecraft server in my own SFF
 Optiplex 7070 to play with my friends. Along the way, I've tried using
 [pterodactly](https://pterodactyl.io/) with its Wings (the daemon that runs game
-instnces with CPU, RAM, and disk limits). Pterodactly is more mature, sure, but
-I'm just hosting to play with my friends. So, if I were about to use
-Pterodactly, I can probably host it with no drama, less hassle. But then I
-thought, where is the fun in that?
+instnces with CPU, RAM, and disk limits). Pterodactly is more mature, of course
+using it would be the best. But I'm just hosting the minecraft server to play
+with my friends, if I were about to use Pterodactly, I can probably host it with
+no drama.
+
+> But then I thought, where is the fun in that? So ultimately, I choose to use
+> catalyst instead.
+
+<ImageWithLabel
+  src='/images/posts/first-open-source-contribution/optiplex-7070.jpg'
+  width='400'
+  height='800'
+  alt='Optiplex 7070'
+  label='Optiplex 7070'
+/>
+
+<ImageWithLabel
+  src='/images/posts/first-open-source-contribution/optiplex-7070-htop.jpg'
+  width='800'
+  height='400'
+  alt='i5 9500 24GB DDR4 RAM'
+  label='i5 9500 24GB DDR4 RAM'
+/>
 
 ## The Catalyst
 
 I came accross this [youtube video](https://www.youtube.com/watch?v=bizHhQTT_7g)
-in my recommendation. I want my minecraft to look like that too. Or so i though,
-Luckily, the video description shows what maps and mods that is being used in
-the video.
+in my recommendation. I want my minecraft to look like that too. Luckily, the
+video description shows what maps and mods that is being used in the video.
 
 > - 🔄 Minecraft version: 1.20.1
 > - 🗺️ Map: [Tideworn] - Abandoned Flooded City / Author: Milkshake\_\_\_
@@ -53,10 +71,26 @@ the video.
 
 After setting up my own self-hosted catalyst game panel, I can finally reproduce
 somewhat similar environment as in the video. This is only using
-{/*prettier-ignore */}<Link href='https://modrinth.com/mod/yes-steve-model' className='text-sky-400'>Yes
+{/*prettier-ignore */}<Link
+  href='https://modrinth.com/mod/yes-steve-model'
+  className='text-sky-400'
+  target='_blank'
+  rel='noopener noreferrer'>Yes
 Steve Model</Link> and
-{/* prettier-ignore*/}<Link href='<https://modrinth.com/shader/complementary-reimagined>' className='text-sky-400'>Complementary
+{/* prettier-ignore*/}<Link
+  href='https://modrinth.com/shader/complementary-reimagined'
+  className='text-sky-400'
+  target='_blank'
+  rel='noopener noreferrer'>Complementary
 Shaders - Reimagined</Link> and it's already looking good.
+
+<ImageWithLabel
+  src='/images/posts/first-open-source-contribution/catalyst-panel.jpg'
+  width='800'
+  height='400'
+  alt='Catalyst panel'
+  label='Catalyst panel'
+/>
 
 <ImageWithLabel
   src='/images/posts/first-open-source-contribution/minecraft-zani.jpg'
@@ -106,6 +140,8 @@ PR and go for it. It's on
 
 {/*prettier-ignore */}<Link
   href='https://github.com/catalystctl/catalyst/pull/412'
+  target='_blank'
+  rel='noopener noreferrer'
   className='text-sky-400'>PR
 {/* prettier-ignore*/}#412</Link>. I also announced in the discord group about
 my PR.
@@ -116,6 +152,50 @@ my PR.
   height='500'
   alt='Announcing in discord'
   label='Announcing in discord'
+/>
+
+## PR Merged
+
+<ImageOnly
+  src='/images/posts/first-open-source-contribution/pr-merged.jpg'
+  width='500'
+  height='500'
+  alt='Announcing in discord'
+/>
+
+After some waiting, the maintainer finally reviewed my PR! And it seems that my
+PR got approved, any shortly after that, its merged. I am celebrating this small
+achievement by making this post to mark my first milestone in open source
+project! I'd like to appreciate and thanks the
+{/*prettier-ignore */}<Link
+  href='https://github.com/catalystctl/catalyst'
+  target='_blank'
+  rel='noopener noreferrer'
+  className='text-sky-400'>catalystctl/catalyst
+{/* prettier-ignore */}</Link>maintainer
+{/* prettier-ignore */}<Link
+  href='https://github.com/karutoil'
+  target='_blank'
+  rel='noopener noreferrer'
+  className='text-sky-400'>karutoil
+{/* prettier-ignore*/}</Link>for the kind feedback!
+
+<ImageWithLabel
+  src='/images/posts/first-open-source-contribution/pr-feedback.jpg'
+  width='500'
+  height='500'
+  alt='The feedback'
+  label='The feedback'
+/>
+
+## Bonus Image - minecraft survival
+
+<ImageWithLabel
+  src='/images/posts/first-open-source-contribution/minecraft-survival.jpg'
+  width='1920'
+  height='1080'
+  alt='My minecraft survival server'
+  label='My minecraft survival server'
 />
 
 <GiscusMdx locale='en' slug='posts/first-open-source-contribution' />

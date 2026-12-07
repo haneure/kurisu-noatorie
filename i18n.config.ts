@@ -1,4 +1,4 @@
-import type { Config } from "next-globe-gen";
+import type { Config } from "next-globe-gen/config";
 
 const config: Config = {
   locales: ["en", "jp"],
